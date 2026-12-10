@@ -58,6 +58,17 @@ static string getFileExtension(const string &filename) {
 // entrance of mark duplicates
 int MarkDuplicates() {
     PROF_START(whole_process);
+
+    char modeout[12] = "wb";
+    sam_open_mode(modeout + 1, nsgv::gMdArg.OUTPUT_FILE.c_str(), NULL);
+    if (nsgv::gMdArg.COMPRESSION_LEVEL >= 0) {
+        if (modeout[1] != 'b') {
+            spdlog::error("--compression-level requires BAM output");
+            return -1;
+        }
+        modeout[2] = '0' + nsgv::gMdArg.COMPRESSION_LEVEL;
+    }
+
     /* */
     nsgv::gNameParsers.resize(nsgv::gMdArg.NUM_THREADS);
     for (auto &parser : nsgv::gNameParsers)
@@ -103,8 +114,6 @@ int MarkDuplicates() {
     PROF_END(gprof[GP_markdup_all], markdup_all);
 
     /* ,  */
-    char modeout[12] = "wb";
-    sam_open_mode(modeout + 1, nsgv::gMdArg.OUTPUT_FILE.c_str(), NULL);
     nsgv::gOutBamFp = sam_open(nsgv::gMdArg.OUTPUT_FILE.c_str(), modeout);
     if (!nsgv::gOutBamFp) {
         spdlog::error("[{}] create output sam/bam file failed.\n", __func__);

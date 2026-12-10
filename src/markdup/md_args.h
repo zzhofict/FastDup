@@ -237,8 +237,7 @@ struct MarkDupsArg {
        + "do not otherwise need to be decoded.", common=true */
     nsmd::ValidationStringency VALIDATION_STRINGENCY = nsmd::ValidationStringency::DEFAULT_STRINGENCY;
 
-    /* "Compression level for all compressed files created (e.g. BAM and VCF).", common = true */
-    int COMPRESSION_LEVEL = 5;
+    int COMPRESSION_LEVEL = -1;  // Use the HTSlib default unless a BAM compression level is specified.
 
     /* "When writing files that need to be sorted, this will specify the number of records stored in RAM before spilling
        to disk. " + "Increasing this number reduces the number of file handles needed to sort the file, and increases

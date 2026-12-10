@@ -84,6 +84,8 @@ cd FastDup
     --num-threads 8
 ```
 
+For BAM output, use `--compression-level` with an integer from 0 to 9. FastDup uses HTSlib's default compression level when the option is omitted.
+
 ## 📚 Citation
 If you find FastDup useful for your work, please cite the following paper:
 ```bibtex

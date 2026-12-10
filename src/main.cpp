@@ -56,6 +56,12 @@ int main(int argc, char *argv[]) {
         .metavar("<OUTPUT>")
         .required();
 
+    program.add_argument("--compression-level")
+        .help("BAM output compression level (0-9). Defaults to the HTSlib setting.")
+        .scan<'d', int>()
+        .nargs(1)
+        .metavar("<LEVEL>");
+
     program.add_argument("--num-threads")
         .help("Number of threads to use.")
         .scan<'i', int>()
@@ -181,6 +187,13 @@ int main(int argc, char *argv[]) {
         nsgv::gMdArg.INPUT_FILE = program.get("--input");
         nsgv::gMdArg.OUTPUT_FILE = program.get("--output");
         nsgv::gMdArg.METRICS_FILE = program.get("--metrics");
+        if (const auto level = program.present<int>("--compression-level")) {
+            if (*level < 0 || *level > 9) {
+                spdlog::error("--compression-level must be between 0 and 9");
+                return 1;
+            }
+            nsgv::gMdArg.COMPRESSION_LEVEL = *level;
+        }
         nsgv::gMdArg.NUM_THREADS = program.get<int>("--num-threads");
         nsgv::gMdArg.DUPLEX_IO = !program.get<bool>("--none-duplex-io");
         nsgv::gMdArg.CREATE_INDEX = program.get<bool>("--create-index");
