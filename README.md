@@ -11,7 +11,7 @@ FastDup is a tool designed to locate and tag duplicate reads in a coordinate-sor
 
 ## ⚠️ Limitations
 
-*   **Input File Requirement**: `FastDup`'s performance improvements rely on the data characteristics of coordinate-sorted files. Therefore, the input SAM/BAM file must be sorted by coordinate beforehand.
+*   **Input File Requirement**: `FastDup`'s performance improvements rely on the data characteristics of coordinate-sorted files. Therefore, the input SAM/BAM file must be sorted by coordinate beforehand. Its header must contain at least one `@RG` line with an ID.
    
 *   **Data Overflow in Optical Duplicate Detection**: To maintain compatibility, FastDup retains Picard's overflow bug when parsing large coordinates. To fix this, you can resolve this issue by changing the relevant data types in the `PhysicalLocation` struct within the `read_ends.h` file.
   

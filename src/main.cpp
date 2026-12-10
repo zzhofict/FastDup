@@ -217,7 +217,8 @@ int main(int argc, char *argv[]) {
     }
 
     spdlog::info("fast markduplicates start");
-    MarkDuplicates();
+    if (MarkDuplicates() != 0)
+        return 1;
     spdlog::info("fast markduplicates end");
 
     DisplayProfiling(1);

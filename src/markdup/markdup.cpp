@@ -71,8 +71,19 @@ int MarkDuplicates() {
     }
     hts_set_opt(nsgv::gInBamFp, HTS_OPT_BLOCK_SIZE, BAM_BLOCK_SIZE);
     nsgv::gInBamHeader = sam_hdr_read(nsgv::gInBamFp);  // header
-    // (libraryId)
-    nsgv::gMetrics.LIBRARY = sam_hdr_line_name(nsgv::gInBamHeader, "RG", 0);
+    if (!nsgv::gInBamHeader) {
+        spdlog::error("Failed to read the header from \"{}\"", nsgv::gMdArg.INPUT_FILE);
+        sam_close(nsgv::gInBamFp);
+        return -1;
+    }
+    const char *read_group = sam_hdr_line_name(nsgv::gInBamHeader, "RG", 0);
+    if (!read_group || !*read_group) {
+        spdlog::error("Input \"{}\" must have an @RG header line with an ID", nsgv::gMdArg.INPUT_FILE);
+        sam_hdr_destroy(nsgv::gInBamHeader);
+        sam_close(nsgv::gInBamFp);
+        return -1;
+    }
+    nsgv::gMetrics.LIBRARY = read_group;
 
     /*  */
     htsThreadPool htsPoolRead = {NULL, 0};   // ，
