@@ -111,7 +111,7 @@ struct BamWrap {
     }
 
     // 
-    inline int16_t length() { return sizeof(*this) + sizeof(bam1_t) + b->l_data; }
+    inline int64_t length() { return sizeof(*this) + sizeof(bam1_t) + b->l_data; }
 
     // cigarinsert
     inline int32_t insert_cigar_len() {
